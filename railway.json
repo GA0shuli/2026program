@@ -1,0 +1,10 @@
+{
+  "build": {
+    "builder": "NIXPACKS",
+    "buildCommand": "pip install -r volleyball_circle/requirements.txt && python volleyball_circle/manage.py collectstatic --noinput && python volleyball_circle/manage.py migrate"
+  },
+  "deploy": {
+    "startCommand": "cd volleyball_circle && gunicorn volleyball_circle.wsgi:application --bind 0.0.0.0:$PORT --workers 2",
+    "restartPolicyType": "ON_FAILURE"
+  }
+}
